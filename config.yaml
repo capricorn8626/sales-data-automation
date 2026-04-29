@@ -1,0 +1,49 @@
+paths:
+  data_dir: data
+  reports_dir: reports
+  logs_dir: logs
+  schema_file: database/sales_schema.sql
+  report_path: reports/sales_report.xlsx
+
+database:
+  host: localhost
+  port: 5432
+  name: sales
+  user: postgres
+  password: postgres
+  batch_size: 5000
+  max_retries: 3
+  retry_backoff_seconds: 2
+
+logging:
+  level: INFO
+
+processing:
+  csv_glob: "*.csv"
+  source_url:
+  schedule_time: "02:00"
+  csv_chunk_size: 0
+  usecols:
+    - order_id
+    - product
+    - category
+    - quantity
+    - price
+    - customer_id
+    - city
+    - payment_method
+    - date
+
+reporting:
+  report_prefix: sales_report
+
+performance:
+  warn_seconds: 10
+
+email:
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  smtp_use_tls: true
+  sender:
+  subject: Sales Report
+  body: Please find the attached sales report.
